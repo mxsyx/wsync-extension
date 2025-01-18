@@ -1,0 +1,55 @@
+{
+  "name": "wsync",
+  "displayName": "wsync",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.89.1"
+  },
+  "categories": [
+    "Other"
+  ],
+  "publisher": "mxsyx",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "wsync.syncSelected",
+        "title": "Wsync: Sync Selected"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "wsync.syncSelected",
+          "group": "wsync"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "pnpm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.6",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.89.1",
+    "@vscode/test-cli": "^0.0.9",
+    "@vscode/test-electron": "^2.4.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "text-file-diff": "^1.4.8",
+    "ws": "^8.17.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/token-boy/wsync-extension.git"
+  }
+}
